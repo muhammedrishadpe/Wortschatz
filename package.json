@@ -1,0 +1,10 @@
+{
+  "name": "wortschatz-b2-c2",
+  "description": "Flashcards for German vocabulary from B2, with English and Arabic",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node --test"
+  }
+}

@@ -1016,6 +1016,7 @@ section {
 }
 
 .search input {
+  appearance: none;
   width: 100%;
   height: 56px;
   padding: 0 20px 0 54px;
@@ -1182,7 +1183,7 @@ dialog[open] {
 
 .choice button {
   min-height: 48px;
-  padding: 0 18px;
+  padding: 0 14px;
   border-radius: 18px;
   background: var(--ground);
   font-size: 16px;
@@ -1254,6 +1255,14 @@ dialog[open] {
   .paper-panel {
     gap: 10px;
     padding: 14px 16px;
+  }
+
+  .example {
+    font-size: 17px;
+  }
+
+  .example-translation {
+    font-size: 15px;
   }
 
   .choices {

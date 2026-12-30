@@ -4,7 +4,7 @@ Flashcards for German vocabulary from B2 to C2. Every word comes with an English
 translation and an example sentence. The topics range from programming and logistics to politics,
 everyday life and colloquial German. The interface is in German.
 
-**Open the app: https://muhammedrishadpe.github.io/wortschatz-b2-c2/**
+**Open the app: https://muhammedrishadpe.github.io/Wortschatz/**
 
 ![Start page, an answered card, a sentence with a gap and the word list](docs/screenshots.png)
 
@@ -32,8 +32,8 @@ The app is plain HTML, CSS and JavaScript without a build step. It uses JavaScri
 browsers only load from a web server, so opening `index.html` directly does not work.
 
 ```sh
-git clone https://github.com/muhammedrishadpe/wortschatz-b2-c2.git
-cd wortschatz-b2-c2
+git clone https://github.com/muhammedrishadpe/Wortschatz.git
+cd Wortschatz
 npm start
 ```
 

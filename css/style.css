@@ -25,63 +25,87 @@
     U+FC91-FC92, U+FC94-FC96, U+FCFB-FD08, U+FD0D-FD10, U+FD17-FD24, U+FD29-FD2C, U+FD3E-FD3F;
 }
 
-/* Colours: the first value is for the light, the second for the dark appearance. */
+/*
+ * Colours for the light and the dark appearance. They do not use light-dark(), because iPhones
+ * only know that function since iOS 17.5 and would show the page without any colours.
+ */
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  --ground: light-dark(#e8f0ec, #10282b);
-  --paper: light-dark(#fbfdfb, #1a383c);
-  --ink: light-dark(#1c4a4f, #e3efec);
-  --muted: light-dark(#4c6967, #a6c0bc);
-  --empty: light-dark(#cfdfd9, #2f5054);
-  --chosen: light-dark(#bfd9d0, #37595d);
-  --line: light-dark(#a9c4bd, #3f6468);
+  --ground: #e8f0ec;
+  --paper: #fbfdfb;
+  --ink: #1c4a4f;
+  --muted: #4c6967;
+  --empty: #cfdfd9;
+  --chosen: #bfd9d0;
+  --line: #a9c4bd;
 
   /* Hero and the question side of a card */
-  --deep: light-dark(#2a5f64, #235055);
-  --deep-soft: light-dark(#38716f, #2f6166);
+  --deep: #2a5f64;
+  --deep-soft: #38716f;
   --on-deep: #f3faf7;
   --muted-on-deep: #c6dcd7;
 
-  --action: light-dark(#2a5f64, #bfe2da);
-  --on-action: light-dark(#f3faf7, #12363a);
-  --focus: light-dark(#2f6fd0, #9cc2fa);
+  --action: #2a5f64;
+  --on-action: #f3faf7;
+  --focus: #2f6fd0;
+
+  /* Every article and word type has its own colour. */
+  --der: #a3c6f9;
+  --die: #ffb9a5;
+  --das: #9fe0c3;
+  --verb: #fce08d;
+  --other: #d4c9f8;
 }
 
-:root[data-theme='light'],
-body[data-appearance='light'] {
-  color-scheme: light;
-}
-
-:root[data-theme='dark'],
-body[data-appearance='dark'] {
+:root[data-appearance='dark'] {
   color-scheme: dark;
+
+  --ground: #10282b;
+  --paper: #1a383c;
+  --ink: #e3efec;
+  --muted: #a6c0bc;
+  --empty: #2f5054;
+  --chosen: #37595d;
+  --line: #3f6468;
+
+  --deep: #235055;
+  --deep-soft: #2f6166;
+
+  --action: #bfe2da;
+  --on-action: #12363a;
+  --focus: #9cc2fa;
+
+  --der: #8ab0ea;
+  --die: #eea18d;
+  --das: #86ccad;
+  --verb: #e8ca76;
+  --other: #beb1ea;
 }
 
-/* Every article and word type has its own colour. */
 [data-kind] {
   --on-kind: #17424a;
 }
 
 [data-kind='der'] {
-  --kind: light-dark(#a3c6f9, #8ab0ea);
+  --kind: var(--der);
 }
 
 [data-kind='die'] {
-  --kind: light-dark(#ffb9a5, #eea18d);
+  --kind: var(--die);
 }
 
 [data-kind='das'] {
-  --kind: light-dark(#9fe0c3, #86ccad);
+  --kind: var(--das);
 }
 
 [data-kind='verb'] {
-  --kind: light-dark(#fce08d, #e8ca76);
+  --kind: var(--verb);
 }
 
 [data-kind='other'] {
-  --kind: light-dark(#d4c9f8, #beb1ea);
+  --kind: var(--other);
 }
 
 /* Basics */
@@ -91,11 +115,13 @@ body[data-appearance='dark'] {
 }
 
 html {
+  -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
+  min-height: 100vh;
   min-height: 100dvh;
   background: var(--ground);
   color: var(--ink);
@@ -505,13 +531,14 @@ section {
 
 /* Round */
 
-body:has(.view-runde) .menu {
+.menu[hidden] {
   display: none;
 }
 
 .view-runde {
   gap: 18px;
   max-width: 560px;
+  height: 100vh;
   height: 100dvh;
   padding: 20px;
   overflow: hidden;

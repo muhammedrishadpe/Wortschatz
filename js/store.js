@@ -4,21 +4,24 @@ import { LEVELS } from './config.js';
 
 const STORAGE_KEY = 'wortschatz-b2-c2';
 const RESUME_ROUND_FOR = 6 * 60 * 60 * 1000;
+const APPEARANCES = ['light', 'dark', 'system'];
 
 const DEFAULT_SETTINGS = {
   translation: 'both', // 'both', 'en' or 'ar'
   levels: LEVELS,
   readAloud: false,
-  appearance: 'auto', // 'auto', 'light' or 'dark'
+  appearance: 'light', // one of APPEARANCES
   changedAt: 0,
   resetAt: 0,
 };
 
-/** Fills gaps with the defaults and drops levels that no longer exist. */
+/** Fills gaps with the defaults and drops values that no longer exist. */
 export function completeSettings(saved) {
   const settings = { ...DEFAULT_SETTINGS, ...saved };
-  const levels = settings.levels.filter((level) => LEVELS.includes(level));
-  return { ...settings, levels: levels.length > 0 ? levels : LEVELS };
+  settings.levels = settings.levels.filter((level) => LEVELS.includes(level));
+  if (settings.levels.length === 0) settings.levels = LEVELS;
+  if (!APPEARANCES.includes(settings.appearance)) settings.appearance = DEFAULT_SETTINGS.appearance;
+  return settings;
 }
 
 /** Fires "review" (detail: word id), "settings" and "reset" so that other modules can react. */

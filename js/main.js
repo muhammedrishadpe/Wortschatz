@@ -1,3 +1,4 @@
+import { applyAppearance } from './appearance.js';
 import { deck } from './deck.js';
 import { el, setIcons } from './dom.js';
 import { addView, onViewChange, startRouter } from './router.js';
@@ -18,16 +19,14 @@ async function loadJson(path) {
   return response.json();
 }
 
-function markOpenView(view) {
-  for (const link of document.querySelectorAll('.menu a')) {
+/** Marks the open view in the menu. During a round there is no menu. */
+function updateMenu(view) {
+  const menu = document.querySelector('.menu');
+  menu.hidden = view === 'runde';
+  for (const link of menu.querySelectorAll('a')) {
     if (link.hash === `#${view}`) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
-}
-
-/** The style sheet follows the system setting unless the learner chose light or dark. */
-function applyAppearance() {
-  document.body.dataset.appearance = store.settings.appearance;
 }
 
 function setUpDialog() {
@@ -48,6 +47,9 @@ function showLoadingError() {
 }
 
 async function start() {
+  store.load();
+  applyAppearance();
+
   try {
     const [words, icons] = await Promise.all([
       loadJson('data/words.json'),
@@ -61,11 +63,8 @@ async function start() {
     return;
   }
 
-  store.load();
   if (store.round?.cards.some((id) => !deck.get(id))) store.setRound(null);
-  store.addEventListener('settings', applyAppearance);
-  onViewChange(applyAppearance);
-  onViewChange(markOpenView);
+  onViewChange(updateMenu);
   setUpDialog();
   startRouter();
 }

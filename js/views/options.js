@@ -8,9 +8,9 @@ const TRANSLATIONS = [
 ];
 
 const APPEARANCES = [
-  { value: 'auto', label: 'Automatisch' },
   { value: 'light', label: 'Hell' },
   { value: 'dark', label: 'Dunkel' },
+  { value: 'system', label: 'Automatisch' },
 ];
 
 let storageNote = 'Dein Fortschritt wird in diesem Browser gespeichert.';

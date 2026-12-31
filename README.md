@@ -11,6 +11,26 @@ everyday life and colloquial German. The interface is in German.
 The project grew out of the word list I kept while learning German during my Ausbildung as a
 Fachinformatiker. The original list is still in [vocabulary.md](vocabulary.md).
 
+## 📱 Use Wortschatz Like an App
+
+You can add Wortschatz to your smartphone's Home Screen for quick and easy access. No App Store or Play Store download required!
+
+### 🍎 iPhone (iOS)
+
+1. Open [Wortschatz](https://muhammedrishadpe.github.io/Wortschatz/) in **Safari**.
+2. Tap the **Share** button.
+3. Select **Add to Home Screen**.
+4. Tap **Add**.
+
+### 🤖 Android
+
+1. Open [Wortschatz](https://muhammedrishadpe.github.io/Wortschatz/) in **Google Chrome**.
+2. Tap the **three-dot menu (⋮)**.
+3. Select **Add to Home screen**.
+4. Tap **Add**.
+
+✅ Wortschatz is now accessible directly from your Home Screen!
+
 ## How it works
 
 A round has five cards. Each word goes through three stages:

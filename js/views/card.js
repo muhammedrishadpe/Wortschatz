@@ -101,6 +101,8 @@ export function paperPanel(word, ...extra) {
       el('p', { class: 'example' }, markedSentence(word.example)),
       showsEnglish() && el('p', { class: 'example-translation', lang: 'en', text: word.exampleEn }),
     ),
+    word.synonyms &&
+      el('p', { class: 'synonyms' }, el('b', { text: 'Synonym: ' }), word.synonyms.join(', ')),
     word.note && el('p', { class: 'hint', text: word.note }),
     extra,
   );

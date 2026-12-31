@@ -80,3 +80,10 @@ test('every word has a recording', () => {
     [],
   );
 });
+
+test('synonyms are listed once and differ from the word', () => {
+  for (const { id, word, synonyms = [] } of words) {
+    assert.equal(new Set(synonyms).size, synonyms.length, id);
+    assert.ok(!synonyms.includes(word), id);
+  }
+});

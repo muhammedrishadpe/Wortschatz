@@ -8,7 +8,11 @@ class Deck {
   load(words) {
     this.words = words.map((word) => ({
       ...word,
-      searchKey: searchKey([fullWord(word), word.en, word.ar, word.plural, word.forms].join(' ')),
+      searchKey: searchKey(
+        [fullWord(word), word.en, word.ar, word.plural, word.forms, word.synonyms?.join(' ')].join(
+          ' ',
+        ),
+      ),
     }));
     this.#byId = new Map(this.words.map((word) => [word.id, word]));
   }

@@ -1,8 +1,9 @@
 # Wortschatz B2–C2
 
-Flashcards for German vocabulary from B2 to C2. Every word comes with an English and an Arabic
-translation and an example sentence. The topics range from programming and logistics to politics,
-everyday life and colloquial German. The interface is in German.
+Flashcards for German vocabulary from B2 to C2. Every word comes with an English translation and an
+example sentence. If you also want Arabic, turn it on under "Optionen". The topics range from
+programming and logistics to politics, everyday life and colloquial German. The interface is in
+German.
 
 **Open the app: https://muhammedrishadpe.github.io/Wortschatz/**
 

@@ -7,7 +7,7 @@ const RESUME_ROUND_FOR = 6 * 60 * 60 * 1000;
 const APPEARANCES = ['light', 'dark', 'system'];
 
 const DEFAULT_SETTINGS = {
-  translation: 'both', // 'both', 'en' or 'ar'
+  translation: 'en', // 'both', 'en' or 'ar'
   levels: LEVELS,
   readAloud: false,
   appearance: 'light', // one of APPEARANCES
@@ -17,7 +17,8 @@ const DEFAULT_SETTINGS = {
 
 /** Fills gaps with the defaults and drops values that no longer exist. */
 export function completeSettings(saved) {
-  const settings = { ...DEFAULT_SETTINGS, ...saved };
+  // Settings that were never changed follow the current defaults.
+  const settings = { ...DEFAULT_SETTINGS, ...(saved?.changedAt ? saved : {}) };
   settings.levels = settings.levels.filter((level) => LEVELS.includes(level));
   if (settings.levels.length === 0) settings.levels = LEVELS;
   if (!APPEARANCES.includes(settings.appearance)) settings.appearance = DEFAULT_SETTINGS.appearance;

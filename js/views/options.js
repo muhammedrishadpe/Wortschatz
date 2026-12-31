@@ -2,9 +2,9 @@ import { el } from '../dom.js';
 import { store } from '../store.js';
 
 const TRANSLATIONS = [
-  { value: 'both', label: 'Beide' },
   { value: 'en', label: 'Englisch' },
   { value: 'ar', label: 'Arabisch' },
+  { value: 'both', label: 'Beide' },
 ];
 
 const APPEARANCES = [

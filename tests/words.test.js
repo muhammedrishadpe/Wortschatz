@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { LEVELS, TOPICS } from '../js/config.js';
 import { gapWord } from '../js/text.js';
@@ -69,6 +69,14 @@ test('every icon exists', () => {
   const used = [...words, ...TOPICS].map((entry) => entry.icon).filter(Boolean);
   assert.deepEqual(
     used.filter((name) => !icons[name]),
+    [],
+  );
+});
+
+test('every word has a recording', () => {
+  const hasRecording = ({ id }) => existsSync(new URL(`../data/audio/${id}.mp3`, import.meta.url));
+  assert.deepEqual(
+    words.filter((word) => !hasRecording(word)).map(({ id }) => id),
     [],
   );
 });

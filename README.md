@@ -89,6 +89,8 @@ The word between the asterisks is the one you have to type in the third stage. V
 instead of `article` and `plural`, all other words have a `wordClass`. The `icon` is optional. Topics
 are defined in `js/config.js`, icons in `data/icons.json`.
 
+The recording is `data/audio/<id>.mp3`. Without one, the app uses the voice of the browser.
+
 Run `npm test` afterwards. It reports missing fields, duplicates and unknown topics or icons.
 
 ## Project structure
@@ -102,7 +104,7 @@ js/scheduler.js    decides when a card comes back
 js/round.js        picks the cards for a round
 js/store.js        progress and settings
 js/views/          one file per screen
-data/              words and icons
+data/              words, icons and recordings
 tests/             tests for the logic and the word data
 ```
 
@@ -114,5 +116,6 @@ estimates. If you find a mistake, please open an issue.
 
 ## Credits
 
+Voice: [Thorsten](https://github.com/thorstenMueller/Thorsten-Voice), CC0.
 Icons: [Tabler Icons](https://tabler.io/icons), MIT licence.
 Font: [Rubik](https://github.com/googlefonts/rubik), SIL Open Font License.

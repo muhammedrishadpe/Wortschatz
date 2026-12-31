@@ -294,7 +294,7 @@ export class StudyCard {
     this.card.classList.add('is-turned');
     this.controls.replaceChildren(...this.renderGradeButtons().filter(Boolean));
     this.status.textContent = verdict;
-    if (store.settings.readAloud) speak(fullWord(this.word));
+    if (store.settings.readAloud) speak(this.word);
   }
 
   grade(grade) {

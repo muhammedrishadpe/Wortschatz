@@ -29,7 +29,7 @@ export function picture(word, className = '') {
     : shape(kindOf(word), `picture ${className}`);
 }
 
-export function speakButton(text) {
+export function speakButton(word) {
   if (!canSpeak()) return null;
   const button = el(
     'button',
@@ -38,7 +38,7 @@ export function speakButton(text) {
   );
   button.addEventListener('click', async () => {
     button.classList.add('is-speaking');
-    await speak(text);
+    await speak(word);
     button.classList.remove('is-speaking');
   });
   return button;
@@ -77,7 +77,7 @@ export function colourPanel(word, verdict, ...buttons) {
       'div',
       { class: 'verdict' },
       el('span', { text: verdict }),
-      el('div', { class: 'button-row' }, speakButton(fullWord(word)), buttons),
+      el('div', { class: 'button-row' }, speakButton(word), buttons),
     ),
     picture(word),
     el(

@@ -24,6 +24,11 @@ export function startRound(topicId = null) {
   openRound(pickRound(selection(topicId)), topicId);
 }
 
+/** A round with words that were chosen before, for example after a game. */
+export function startRoundWith(words) {
+  openRound(words, null);
+}
+
 export function renderRound() {
   const { cards, intervals, topicId } = store.round;
   if (cards.length === 0) return renderNothingDue(topicId);

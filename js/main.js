@@ -5,11 +5,14 @@ import { addView, onViewChange, startRouter } from './router.js';
 import { store } from './store.js';
 import { renderHome } from './views/home.js';
 import { renderOptions } from './views/options.js';
+import { hasGame, renderGame, renderPlay } from './views/play.js';
 import { renderRound } from './views/round.js';
 import { renderWords } from './views/words.js';
 
 addView('start', renderHome);
 addView('runde', renderRound, () => store.round !== null);
+addView('spielen', renderPlay);
+addView('spiel', renderGame, hasGame);
 addView('woerter', renderWords);
 addView('optionen', renderOptions);
 
@@ -19,10 +22,10 @@ async function loadJson(path) {
   return response.json();
 }
 
-/** Marks the open view in the menu. During a round there is no menu. */
+/** Marks the open view in the menu. During a round or a game there is no menu. */
 function updateMenu(view) {
   const menu = document.querySelector('.menu');
-  menu.hidden = view === 'runde';
+  menu.hidden = ['runde', 'spiel'].includes(view);
   for (const link of menu.querySelectorAll('a')) {
     if (link.hash === `#${view}`) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');

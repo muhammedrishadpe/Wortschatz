@@ -1,9 +1,9 @@
 # Wortschatz B2–C2
 
-Flashcards for German vocabulary from B2 to C2. Every word comes with an English translation and an
-example sentence. If you also want Arabic, turn it on under "Optionen". The topics range from
-programming and logistics to politics, everyday life and colloquial German. The interface is in
-German.
+Flashcards for German vocabulary from B2 to C2. Every word comes with an English translation, an
+example sentence and, where it helps, synonyms. If you also want Arabic, turn it on under
+"Optionen". The topics range from programming and logistics to politics, everyday life and
+colloquial German. The interface is in German.
 
 **Open the app: https://muhammedrishadpe.github.io/Wortschatz/**
 
@@ -43,6 +43,10 @@ A round has five cards. Each word goes through three stages:
 After each card you choose how well you knew it. The first time, the card comes back after ten
 minutes, one day, three days or seven days. After that, the gaps get longer every time you know the
 word. The algorithm is a simplified version of SM-2.
+
+Under "Spielen" there are three games of one minute each: picking the right article, matching
+synonyms and finding the missing word in a sentence. Words you got wrong can be practised right
+afterwards.
 
 There is no account and no server. Your progress is saved in your browser, so clearing the browser
 data also deletes it.
@@ -86,8 +90,8 @@ Each line in `data/words.json` is one card. Written out, it looks like this:
 ```
 
 The word between the asterisks is the one you have to type in the third stage. Verbs have `forms`
-instead of `article` and `plural`, all other words have a `wordClass`. The `icon` is optional. Topics
-are defined in `js/config.js`, icons in `data/icons.json`.
+instead of `article` and `plural`, all other words have a `wordClass`. The `icon` and a list of
+`synonyms` are optional. Topics are defined in `js/config.js`, icons in `data/icons.json`.
 
 The recording is `data/audio/<id>.mp3`. Without one, the app uses the voice of the browser.
 
@@ -102,6 +106,7 @@ js/main.js         loads the data and starts the app
 js/router.js       switches between the screens
 js/scheduler.js    decides when a card comes back
 js/round.js        picks the cards for a round
+js/games.js        makes the questions for the games
 js/store.js        progress and settings
 js/views/          one file per screen
 data/              words, icons and recordings
@@ -116,6 +121,7 @@ estimates. If you find a mistake, please open an issue.
 
 ## Credits
 
+Synonyms checked with [OpenThesaurus](https://www.openthesaurus.de).
 Voice: [Thorsten](https://github.com/thorstenMueller/Thorsten-Voice), CC0.
 Icons: [Tabler Icons](https://tabler.io/icons), MIT licence.
 Font: [Rubik](https://github.com/googlefonts/rubik), SIL Open Font License.

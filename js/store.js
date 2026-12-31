@@ -30,6 +30,7 @@ class Store extends EventTarget {
   progress = {};
   settings = { ...DEFAULT_SETTINGS };
   round = null;
+  records = {};
 
   load() {
     let saved = {};
@@ -40,14 +41,15 @@ class Store extends EventTarget {
     }
     this.progress = saved.progress ?? {};
     this.settings = completeSettings(saved.settings);
+    this.records = saved.records ?? {};
     const isRecent = saved.round && Date.now() - saved.round.changedAt < RESUME_ROUND_FOR;
     this.round = isRecent ? saved.round : null;
   }
 
   save() {
-    const { progress, settings, round } = this;
+    const { progress, settings, round, records } = this;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ progress, settings, round }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ progress, settings, round, records }));
     } catch {
       // Storage is full or blocked. Learning still works until the page is closed.
     }
@@ -64,6 +66,14 @@ class Store extends EventTarget {
     this.save();
   }
 
+  /** Keeps the best score of a game. Returns true if this one is the new best. */
+  saveRecord(gameId, score) {
+    if (score <= (this.records[gameId] ?? 0)) return false;
+    this.records[gameId] = score;
+    this.save();
+    return true;
+  }
+
   changeSettings(changes) {
     this.settings = { ...this.settings, ...changes, changedAt: Date.now() };
     this.save();
@@ -72,6 +82,7 @@ class Store extends EventTarget {
 
   reset() {
     this.progress = {};
+    this.records = {};
     this.round = null;
     this.changeSettings({ resetAt: Date.now() });
     this.dispatchEvent(new Event('reset'));

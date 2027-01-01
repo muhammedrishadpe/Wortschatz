@@ -10,6 +10,36 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#e8f0ec" />
     <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Loads everything at the same time instead of one file after the other. -->
+    <link
+      rel="preload"
+      href="assets/fonts/rubik-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="data/words.json" as="fetch" crossorigin />
+    <link rel="preload" href="data/icons.json" as="fetch" crossorigin />
+    <link rel="modulepreload" href="js/main.js" />
+    <link rel="modulepreload" href="js/appearance.js" />
+    <link rel="modulepreload" href="js/config.js" />
+    <link rel="modulepreload" href="js/deck.js" />
+    <link rel="modulepreload" href="js/dom.js" />
+    <link rel="modulepreload" href="js/games.js" />
+    <link rel="modulepreload" href="js/round.js" />
+    <link rel="modulepreload" href="js/router.js" />
+    <link rel="modulepreload" href="js/scheduler.js" />
+    <link rel="modulepreload" href="js/speech.js" />
+    <link rel="modulepreload" href="js/store.js" />
+    <link rel="modulepreload" href="js/text.js" />
+    <link rel="modulepreload" href="js/views/card.js" />
+    <link rel="modulepreload" href="js/views/home.js" />
+    <link rel="modulepreload" href="js/views/options.js" />
+    <link rel="modulepreload" href="js/views/play.js" />
+    <link rel="modulepreload" href="js/views/round.js" />
+    <link rel="modulepreload" href="js/views/study-card.js" />
+    <link rel="modulepreload" href="js/views/words.js" />
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
     <link rel="manifest" href="manifest.webmanifest" />

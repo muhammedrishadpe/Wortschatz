@@ -7,6 +7,8 @@ colloquial German. The interface is in German.
 
 **Open the app: https://muhammedrishadpe.github.io/Wortschatz/**
 
+<img src="docs/demo.webp" width="300" alt="Short film: picking an article, typing a missing word and turning an idiom card">
+
 ![Start page, an answered card, a sentence with a gap and the word list](docs/screenshots.png)
 
 The project grew out of the word list I kept while learning German during my Ausbildung as a
